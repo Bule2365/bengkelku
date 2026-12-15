@@ -5,7 +5,9 @@ use App\Http\Controllers\Audit\AuditLogController;
 use App\Http\Controllers\Auth\ChangePasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Booking\BookingController;
 use App\Http\Controllers\Customer\CustomerController;
+use App\Http\Controllers\Customer\ImportController;
 use App\Http\Controllers\Customer\VehicleController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PublicBookingController;
@@ -15,6 +17,8 @@ use App\Http\Controllers\Settings\BusinessCalendarController;
 use App\Http\Controllers\Settings\RoleController;
 use App\Http\Controllers\Settings\SettingController;
 use App\Http\Controllers\Settings\UserController;
+use App\Support\Settings;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -25,6 +29,33 @@ use Illuminate\Support\Facades\Route;
 Route::get('/public/services', [PublicServiceController::class, 'index'])->name('public.services');
 Route::get('/public/slots', [PublicBookingController::class, 'slots'])->name('public.slots');
 Route::post('/public/bookings', [PublicBookingController::class, 'store'])->name('public.bookings.store');
+
+// Halaman publik (tanpa login)
+Route::get('/booking', function () {
+    $services = DB::table('services')
+        ->where('is_active', true)
+        ->orderBy('code')
+        ->get();
+    $settings = Settings::forBranch('00000000-0000-0000-0000-000000000001');
+    $whatsapp = $settings->publicWhatsappNumber();
+    $weeklyHours = $settings->weeklyHours();
+
+    return view('public.booking', compact('services', 'whatsapp', 'weeklyHours'));
+})->name('public.booking');
+
+Route::get('/booking/{booking_no}', function ($booking_no) {
+    $branchId = '00000000-0000-0000-0000-000000000001';
+    $booking = DB::table('bookings')
+        ->where('branch_id', $branchId)
+        ->where('booking_no', $booking_no)
+        ->first();
+
+    if (! $booking) {
+        abort(404);
+    }
+
+    return view('public.booking_confirm', compact('booking'));
+})->name('public.booking.confirm');
 
 /*
 |--------------------------------------------------------------------------
@@ -97,4 +128,12 @@ Route::middleware(['auth', 'active'])->group(function () {
     // Business calendar (SET-02)
     Route::get('/settings/calendar', [BusinessCalendarController::class, 'index'])->name('settings.calendar');
     Route::post('/settings/calendar', [BusinessCalendarController::class, 'update'])->name('settings.calendar.update');
+
+    // Bookings (E3)
+    Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
+    Route::get('/bookings/create', [BookingController::class, 'create'])->name('bookings.create');
+    Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
+    Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
+    Route::patch('/bookings/{booking}', [BookingController::class, 'update'])->name('bookings.update');
+    Route::patch('/bookings/{booking}/transition', [BookingController::class, 'transition'])->name('bookings.transition');
 });

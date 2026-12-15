@@ -79,6 +79,9 @@
                     @can('customer.create')
                         <a href="{{ route('customers.index') }}#impor" style="font-size:0.75rem; opacity:0.8;">Impor</a>
                     @endcan
+                    @can('booking.view')
+                        <a href="{{ route('bookings.index') }}">Booking</a>
+                    @endcan
                     @can('account.view')
                         <a href="{{ route('users.index') }}">Pengguna</a>
                     @endcan

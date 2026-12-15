@@ -6,6 +6,8 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Settings\Models\Service;
 use App\Support\ApprovalApplierRegistry;
 use App\Support\Authorizer;
+use App\Support\Captcha\CaptchaVerifier;
+use App\Support\Captcha\LocalCaptchaVerifier;
 use App\Support\DbContext;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -18,6 +20,10 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->singleton(Authorizer::class, function ($app) {
             return new Authorizer;
+        });
+
+        $this->app->singleton(CaptchaVerifier::class, function ($app) {
+            return new LocalCaptchaVerifier;
         });
     }
 
