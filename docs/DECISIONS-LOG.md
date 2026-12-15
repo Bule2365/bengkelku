@@ -31,3 +31,16 @@
 | 2026-12-15 | Impor CSV | All-or-nothing: validasi semua baris dulu, baru tulis dalam satu transaksi | FR-CUS import SET-07 / A16: tidak ada impor sebagian diam-diam |
 | 2026-12-15 | Logika di Controller | Logika CRUD di Controller via DbContext (pola E0/E1) | Konsisten; belum ada direktori Actions |
 | 2026-12-15 | Impor tanpa library Excel | PHP fgetcsv native untuk CSV; Excel ditunda | Tidak menambah ketergantungan besar (AGENTS.md aturan emas 11) |
+
+## E3 – Keputusan Agen
+
+| Tanggal | Konteks | Pilihan | Alasan |
+|---------|---------|---------|--------|
+| 2026-12-15 | Captcha | Interface CaptchaVerifier + implementasi LocalCaptchaVerifier (terima semua token non-kosong) | Interface memunggikan ganti penyedia (Cloudflare Turnstile) di fase berikutnya (N-06); lokal untuk dev/tes |
+| 2026-12-15 | Rate limiting | Laravel RateLimiter per IP dan per nomor telepon (normalisasi) | FR-BKG-10 perlindungan form publik; mencegah spam booking |
+| 2026-12-15 | Honeypot | Field `website_url` dan `confirm_email` yang harus kosong | Deteksi bot sederhana tanpa CAPTCHA yang kompleks |
+| 2026-12-15 | Idempotency | Tabel idempotency_keys untuk endpoint public.bookings.store | Mencegah booking ganda saat kirim ulang form (A2) |
+| 2026-12-15 | Scheduler | Artisan command bengkel:expire-pending-bookings, dijadwalkan setiap 5 menit di bootstrap/app.php | A15 penjadwal membatalkan Pending kedaluwarsa (SYS) |
+| 2026-12-15 | Public booking | Tidak membuat pelanggan/kendaraan saat Pending; hanya contact_* | FR-BKG-01: data kontak disimpan di kolom contact_*, pembuatan pelanggan saat konfirmasi (A3) |
+| 2026-12-15 | Logika di Controller | Logika booking di Controller via DbContext (pola E0/E1/E2) | Konsisten; belum ada direktori Actions |
+| 2026-12-15 | Cabang hardcoded | branch_id = 000...0001 untuk publik dan admin MVP | Satu cabang pada MVP (docs/04) |
