@@ -69,6 +69,10 @@
                 @auth
                     <a href="{{ route('home') }}">Beranda</a>
                     <a href="{{ route('settings.index') }}">Pengaturan</a>
+                    <a href="{{ route('settings.calendar') }}">Kalender</a>
+                    @can('service_catalog.view')
+                        <a href="{{ route('services.index') }}">Layanan</a>
+                    @endcan
                     @can('account.view')
                         <a href="{{ route('users.index') }}">Pengguna</a>
                     @endcan

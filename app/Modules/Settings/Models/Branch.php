@@ -4,14 +4,20 @@ declare(strict_types=1);
 
 namespace App\Modules\Settings\Models;
 
+use App\Modules\Identity\Models\User;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
-class Branch extends \Illuminate\Database\Eloquent\Model
+class Branch extends Model
 {
     protected $table = 'branches';
+
     protected $primaryKey = 'id';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     public $timestamps = false;
 
     protected $fillable = ['name', 'address', 'phone', 'timezone', 'is_active'];
@@ -33,6 +39,6 @@ class Branch extends \Illuminate\Database\Eloquent\Model
 
     public function users()
     {
-        return $this->hasMany(\App\Modules\Identity\Models\User::class, 'branch_id');
+        return $this->hasMany(User::class, 'branch_id');
     }
 }

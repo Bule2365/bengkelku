@@ -10,3 +10,13 @@
 | 2026-12-12 | Gate | Gate::before diarahkan ke Authorizer | Membuat @can('kode.izin') bekerja di Blade dan Livewire |
 | 2026-12-12 | Autentikasi | Login custom dengan tabel users skema, password_hash | Tidak membuat tabel users bawaan framework (docs/08 poin 5) |
 | 2026-12-12 | Locale/Zona | Bahasa Indonesia, Asia/Jakarta | Kebutuhan pengguna lokal (docs/04) |
+
+## E1 – Keputusan Agen
+
+| Tanggal | Konteks | Pilihan | Alasan |
+|---------|---------|---------|--------|
+| 2026-12-15 | Migrasi pengaturan | Migrasi baru (tidak mengedit db/02_seed.sql) untuk kunci workshop_settings E1 | Baseline SQL dan seed tidak boleh diubah (AGENTS.md aturan emas 1) |
+| 2026-12-15 | Settings class | Kelas Settings di app/Support dengan cache per request (tag 'settings') dan default aman bila kunci hilang | Memuatnya ulang per request boros; default mencegah error saat kunci belum diisi owner |
+| 2026-12-15 | Perubahan harga katalog | ADM mengajukan approval_requests (price_change); Owner menyetujui lewat ApprovalApplierRegistry; harga baru diterapkan setelah disetujui | BR-09: harga katalog tidak mengubah WO/estimasi/invoice lama; restriction price_change_needs_owner di B4 |
+| 2026-12-15 | Logika di Controller | Logika CRUD diletakkan di Controller via DbContext (mengikuti pola E0) | Konsisten dengan kode E0 yang ada; belum ada direktori Actions dalam implementasi E0 |
+| 2026-12-15 | Non-aktifkan layanan | Pakai is_active = false (tidak ada DELETE) | AGENTS.md aturan emas 9: tidak ada DELETE pada data bertransaksi |

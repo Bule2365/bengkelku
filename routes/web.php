@@ -9,6 +9,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PublicBookingController;
 use App\Http\Controllers\PublicServiceController;
 use App\Http\Controllers\Service\ServiceController;
+use App\Http\Controllers\Settings\BusinessCalendarController;
 use App\Http\Controllers\Settings\RoleController;
 use App\Http\Controllers\Settings\SettingController;
 use App\Http\Controllers\Settings\UserController;
@@ -65,4 +66,13 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     // Services
     Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
+    Route::get('/services/create', [ServiceController::class, 'create'])->name('services.create');
+    Route::post('/services', [ServiceController::class, 'store'])->name('services.store');
+    Route::get('/services/{service}/edit', [ServiceController::class, 'edit'])->name('services.edit');
+    Route::patch('/services/{service}', [ServiceController::class, 'update'])->name('services.update');
+    Route::patch('/services/{service}/deactivate', [ServiceController::class, 'deactivate'])->name('services.deactivate');
+
+    // Business calendar (SET-02)
+    Route::get('/settings/calendar', [BusinessCalendarController::class, 'index'])->name('settings.calendar');
+    Route::post('/settings/calendar', [BusinessCalendarController::class, 'update'])->name('settings.calendar.update');
 });
