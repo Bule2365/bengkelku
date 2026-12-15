@@ -1,67 +1,81 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Manajemen Bengkel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi manajemen bengkel (MVP) berbasis Laravel 11, PostgreSQL 16, dan Tailwind CSS. Sistem ini dirancang untuk membantu pemilik bengkel, admin, mekanik, petugas gudang, dan kasir dalam mengelola operasional harian mulai dari booking pelanggan hingga invoice dan pembayaran.
 
-## About Laravel
+## Stack Teknologi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Laravel 11 (PHP 8.4)
+- PostgreSQL 16
+- Tailwind CSS
+- Pest (pengujian)
+- Pint (pemformatan kode)
+- PHPStan (analisis statis)
+- Docker Compose (lingkungan pengembangan)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur yang Tersedia
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### E0 – Kerangka Teknis dan Fondasi
+- Autentikasi (login, logout, ganti kata sandi)
+- Manajemen pengguna dan peran (RBAC)
+- Audit log
+- Antrean persetujuan Owner
+- Dokumentasi teknis dan CI
 
-## Learning Laravel
+### E1 – Pengaturan dan Katalog
+- Pengaturan bengkel (jam buka, kapasitas slot, templat inspeksi)
+- Katalog layanan (CRUD layanan, harga, durasi)
+- Kalender bisnis (hari libur, jam khusus)
+- Persetujuan perubahan harga oleh Owner
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### E2 – Pelanggan dan Kendaraan
+- Manajemen pelanggan (CRUD, pencarian, nonaktifkan)
+- Manajemen kendaraan (nomor polisi, merek, model, tahun)
+- Riwayat kepemilikan kendaraan
+- Impor pelanggan dari CSV
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### E3 – Booking dan Jadwal
+- Booking publik melalui web
+- Manajemen booking oleh admin
+- Daftar slot berdasarkan kapasitas dan jam buka
+- Perlindungan form publik (CAPTCHA, honeypot, rate limiting)
+- Penjadwal otomatis pembatalan booking kedaluwarsa
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Struktur Repositori
 
-## Laravel Sponsors
+```
+app/               # Kode aplikasi (controllers, models, support, modules)
+database/          # Migrasi dan seeder
+db/                # Skema SQL, seed, dan uji basis data (tidak diubah)
+docs/              # Spesifikasi dan dokumentasi keputusan
+prompts/           # Prompt epik E0 sampai E9
+resources/         # Tampilan Blade dan aset frontend
+routes/            # Rute web dan konsol
+tests/             # Uji Pest
+scripts/           # Verifikasi basis data dan aturan repositori
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Cara Menjalankan Secara Lokal
 
-### Premium Partners
+1. Salin `.env.example` ke `.env` dan isi konfigurasi yang diperlukan.
+2. Hasilkan kunci aplikasi: `php artisan key:generate`
+3. Pastikan PostgreSQL 16 berjalan dan buat database.
+4. Jalankan migrasi: `php artisan migrate`
+5. Buat Owner pertama: `php artisan bengkel:create-owner`
+6. Jalankan server pengembangan: `php artisan serve`
+7. Buka `http://localhost:8000/login` dan masuk dengan kredensial Owner.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## Peran Pengguna
 
-## Contributing
+- Owner: seluruh pengaturan, persetujuan, laporan, dan manajemen akun.
+- Admin: booking, pelanggan, check-in, estimasi, dan WO.
+- Mekanik: inspeksi, pengerjaan, dan progres WO.
+- Petugas Gudang: master sparepart, penerimaan, dan stok.
+- Kasir: invoice dan pembayaran.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Dokumentasi
 
-## Code of Conduct
+Spesifikasi lengkap tersedia di direktori `docs/`. Laporan akhir setiap epik tersedia sebagai berkas `LAPORAN-E{n}.md` di root repositori.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Lisensi
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# bengkelku
+Proyek ini dikembangkan sebagai bagian dari MVP Sistem Manajemen Bengkel.
