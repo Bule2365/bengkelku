@@ -5,6 +5,8 @@ use App\Http\Controllers\Audit\AuditLogController;
 use App\Http\Controllers\Auth\ChangePasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Customer\CustomerController;
+use App\Http\Controllers\Customer\VehicleController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PublicBookingController;
 use App\Http\Controllers\PublicServiceController;
@@ -71,6 +73,26 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/services/{service}/edit', [ServiceController::class, 'edit'])->name('services.edit');
     Route::patch('/services/{service}', [ServiceController::class, 'update'])->name('services.update');
     Route::patch('/services/{service}/deactivate', [ServiceController::class, 'deactivate'])->name('services.deactivate');
+
+    // Customers
+    Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
+    Route::get('/customers/create', [CustomerController::class, 'create'])->name('customers.create');
+    Route::post('/customers', [CustomerController::class, 'store'])->name('customers.store');
+    Route::get('/customers/{customer}', [CustomerController::class, 'show'])->name('customers.show');
+    Route::get('/customers/{customer}/edit', [CustomerController::class, 'edit'])->name('customers.edit');
+    Route::patch('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
+    Route::patch('/customers/{customer}/deactivate', [CustomerController::class, 'deactivate'])->name('customers.deactivate');
+
+    // Vehicles
+    Route::get('/vehicles/create', [VehicleController::class, 'create'])->name('vehicles.create');
+    Route::post('/vehicles', [VehicleController::class, 'store'])->name('vehicles.store');
+    Route::get('/vehicles/{vehicle}/edit', [VehicleController::class, 'edit'])->name('vehicles.edit');
+    Route::patch('/vehicles/{vehicle}', [VehicleController::class, 'update'])->name('vehicles.update');
+    Route::patch('/vehicles/{vehicle}/deactivate', [VehicleController::class, 'deactivate'])->name('vehicles.deactivate');
+    Route::patch('/vehicles/{vehicle}/transfer', [VehicleController::class, 'transfer'])->name('vehicles.transfer');
+
+    // Import pelanggan (SET-07)
+    Route::post('/imports/customers', [ImportController::class, 'importCustomers'])->name('imports.customers');
 
     // Business calendar (SET-02)
     Route::get('/settings/calendar', [BusinessCalendarController::class, 'index'])->name('settings.calendar');
