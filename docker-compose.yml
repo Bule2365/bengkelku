@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bengkel_app
+    depends_on:
+      - db
+      - mailpit
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_TIMEZONE=Asia/Jakarta
+      - APP_LOCALE=id
+      - DB_CONNECTION=pgsql
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_DATABASE=bengkel_ku
+      - DB_USERNAME=bengkel
+      - DB_PASSWORD=bengkel_password
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: bengkel_db
+    environment:
+      - POSTGRES_DB=bengkel_ku
+      - POSTGRES_USER=bengkel
+      - POSTGRES_PASSWORD=bengkel_password
+    volumes:
+      - bengkel_db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: bengkel_mailpit
+    ports:
+      - "8025:8025"
+    restart: unless-stopped
+
+volumes:
+  bengkel_db_data:

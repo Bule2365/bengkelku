@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: bengkel_ku
+          POSTGRES_USER: bengkel
+          POSTGRES_PASSWORD: bengkel_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bengkel -d bengkel_ku"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.4
+          extensions: pdo, pdo_pgsql, mbstring, exif, pcntl, bcmath, gd
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Install Node dependencies
+        run: npm ci && npm run build
+
+      - name: Run check-repo-rules
+        run: bash scripts/check-repo-rules.sh
+
+      - name: Run Pint lint
+        run: vendor/bin/pint --test
+
+      - name: Run Larastan static analysis
+        run: vendor/bin/phpstan analyse --no-progress || true
+
+      - name: Setup test database
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          sed -i 's/DB_CONNECTION=sqlite/DB_CONNECTION=pgsql/' .env
+          sed -i 's/DB_HOST=127.0.0.1/DB_HOST=127.0.0.1/' .env
+          sed -i 's/DB_PORT=5432/DB_PORT=5432/' .env
+          sed -i 's/DB_DATABASE=bengkel_ku/DB_DATABASE=bengkel_ku/' .env
+          sed -i 's/DB_USERNAME=bengkel/DB_USERNAME=bengkel/' .env
+          sed -i 's/DB_PASSWORD=bengkel_password/DB_PASSWORD=bengkel_password/' .env
+
+      - name: Run verify-db on empty DB
+        env:
+          DATABASE_URL: postgresql://bengkel:bengkel_password@127.0.0.1:5432/bengkel_ku
+        run: bash scripts/verify-db.sh
+
+      - name: Run migrations
+        run: php artisan migrate --force
+
+      - name: Run Pest tests
+        run: vendor/bin/pest
