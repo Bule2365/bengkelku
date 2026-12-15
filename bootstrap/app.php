@@ -1,10 +1,12 @@
 <?php
 
+use App\Console\Commands\ExpirePendingBookings;
 use App\Http\Middleware\ActiveMiddleware;
 use App\Http\Middleware\AuthMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Foundation\Console\Schedule;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -17,6 +19,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'auth.custom' => AuthMiddleware::class,
             'active' => ActiveMiddleware::class,
         ]);
+    })
+    ->withSchedule(function (Schedule $schedule) {
+        $schedule->command(ExpirePendingBookings::class)->everyFiveMinutes();
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

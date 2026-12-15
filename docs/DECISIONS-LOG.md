@@ -10,3 +10,37 @@
 | 2026-12-12 | Gate | Gate::before diarahkan ke Authorizer | Membuat @can('kode.izin') bekerja di Blade dan Livewire |
 | 2026-12-12 | Autentikasi | Login custom dengan tabel users skema, password_hash | Tidak membuat tabel users bawaan framework (docs/08 poin 5) |
 | 2026-12-12 | Locale/Zona | Bahasa Indonesia, Asia/Jakarta | Kebutuhan pengguna lokal (docs/04) |
+
+## E1 – Keputusan Agen
+
+| Tanggal | Konteks | Pilihan | Alasan |
+|---------|---------|---------|--------|
+| 2026-12-15 | Migrasi pengaturan | Migrasi baru (tidak mengedit db/02_seed.sql) untuk kunci workshop_settings E1 | Baseline SQL dan seed tidak boleh diubah (AGENTS.md aturan emas 1) |
+| 2026-12-15 | Settings class | Kelas Settings di app/Support dengan cache per request (tag 'settings') dan default aman bila kunci hilang | Memuatnya ulang per request boros; default mencegah error saat kunci belum diisi owner |
+| 2026-12-15 | Perubahan harga katalog | ADM mengajukan approval_requests (price_change); Owner menyetujui lewat ApprovalApplierRegistry; harga baru diterapkan setelah disetujui | BR-09: harga katalog tidak mengubah WO/estimasi/invoice lama; restriction price_change_needs_owner di B4 |
+| 2026-12-15 | Logika di Controller | Logika CRUD diletakkan di Controller via DbContext (mengikuti pola E0) | Konsisten dengan kode E0 yang ada; belum ada direktori Actions dalam implementasi E0 |
+| 2026-12-15 | Non-aktifkan layanan | Pakai is_active = false (tidak ada DELETE) | AGENTS.md aturan emas 9: tidak ada DELETE pada data bertransaksi |
+
+## E2 – Keputusan Agen
+
+| Tanggal | Konteks | Pilihan | Alasan |
+|---------|---------|---------|--------|
+| 2026-12-15 | Modul Customer | app/Modules/Customer/{Models,DTO} untuk customer, vehicle, vehicle_ownership_history | Konsisten struktur modul dari E0/E1 (Identity, Settings) |
+| 2026-12-15 | Non-aktifkan pelanggan/kendaraan | is_active = false (tidak ada DELETE) | AGENTS.md aturan emas 9; BR-13 pelanggan/kendaraan bertransaksi tidak dihapus |
+| 2026-12-15 | Duplikat telepon | Peringatan, tidak blokir impor/pembuatan | FR-CUS-01: duplikat telepon memberi PERINGATAN bukan blokir |
+| 2026-12-15 | Impor CSV | All-or-nothing: validasi semua baris dulu, baru tulis dalam satu transaksi | FR-CUS import SET-07 / A16: tidak ada impor sebagian diam-diam |
+| 2026-12-15 | Logika di Controller | Logika CRUD di Controller via DbContext (pola E0/E1) | Konsisten; belum ada direktori Actions |
+| 2026-12-15 | Impor tanpa library Excel | PHP fgetcsv native untuk CSV; Excel ditunda | Tidak menambah ketergantungan besar (AGENTS.md aturan emas 11) |
+
+## E3 – Keputusan Agen
+
+| Tanggal | Konteks | Pilihan | Alasan |
+|---------|---------|---------|--------|
+| 2026-12-15 | Captcha | Interface CaptchaVerifier + implementasi LocalCaptchaVerifier (terima semua token non-kosong) | Interface memunggikan ganti penyedia (Cloudflare Turnstile) di fase berikutnya (N-06); lokal untuk dev/tes |
+| 2026-12-15 | Rate limiting | Laravel RateLimiter per IP dan per nomor telepon (normalisasi) | FR-BKG-10 perlindungan form publik; mencegah spam booking |
+| 2026-12-15 | Honeypot | Field `website_url` dan `confirm_email` yang harus kosong | Deteksi bot sederhana tanpa CAPTCHA yang kompleks |
+| 2026-12-15 | Idempotency | Tabel idempotency_keys untuk endpoint public.bookings.store | Mencegah booking ganda saat kirim ulang form (A2) |
+| 2026-12-15 | Scheduler | Artisan command bengkel:expire-pending-bookings, dijadwalkan setiap 5 menit di bootstrap/app.php | A15 penjadwal membatalkan Pending kedaluwarsa (SYS) |
+| 2026-12-15 | Public booking | Tidak membuat pelanggan/kendaraan saat Pending; hanya contact_* | FR-BKG-01: data kontak disimpan di kolom contact_*, pembuatan pelanggan saat konfirmasi (A3) |
+| 2026-12-15 | Logika di Controller | Logika booking di Controller via DbContext (pola E0/E1/E2) | Konsisten; belum ada direktori Actions |
+| 2026-12-15 | Cabang hardcoded | branch_id = 000...0001 untuk publik dan admin MVP | Satu cabang pada MVP (docs/04) |

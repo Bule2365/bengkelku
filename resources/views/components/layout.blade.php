@@ -69,6 +69,19 @@
                 @auth
                     <a href="{{ route('home') }}">Beranda</a>
                     <a href="{{ route('settings.index') }}">Pengaturan</a>
+                    <a href="{{ route('settings.calendar') }}">Kalender</a>
+                    @can('service_catalog.view')
+                        <a href="{{ route('services.index') }}">Layanan</a>
+                    @endcan
+                    @can('customer.view')
+                        <a href="{{ route('customers.index') }}">Pelanggan</a>
+                    @endcan
+                    @can('customer.create')
+                        <a href="{{ route('customers.index') }}#impor" style="font-size:0.75rem; opacity:0.8;">Impor</a>
+                    @endcan
+                    @can('booking.view')
+                        <a href="{{ route('bookings.index') }}">Booking</a>
+                    @endcan
                     @can('account.view')
                         <a href="{{ route('users.index') }}">Pengguna</a>
                     @endcan

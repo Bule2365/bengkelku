@@ -15,9 +15,9 @@ File ini adalah panduan untuk AI Agent (atau model lainnya) yang akan melanjutka
 | No | Epik | Nama | Status | Verifikasi |
 |----|------|------|--------|------------|
 | 1 | E0 | Kerangka Teknis dan Fondasi | ✅ Selesai | check-e0.sh lolos, Pint passed, Larastan 0 error |
-| 2 | E1 | Pengaturan dan Katalog | ⏳ Menunggu | — |
-| 3 | E2 | Pelanggan dan Kendaraan | ⏳ Menunggu | — |
-| 4 | E3 | Booking dan Jadwal | ⏳ Menunggu | — |
+| 2 | E1 | Pengaturan dan Katalog | ✅ Selesai | — |
+| 3 | E2 | Pelanggan dan Kendaraan | ✅ Selesai | — |
+| 4 | E3 | Booking dan Jadwal | ✅ Selesai | — |
 | 5 | E6.1 | Stok Intis Standalone | ⏳ Menunggu | — |
 | 6 | E4 | Check-in, Inspeksi, Estimasi | ⏳ Menunggu | — |
 | 7 | E5 | Work Order dan Progres | ⏳ Menunggu | — |
