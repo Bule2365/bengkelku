@@ -28,9 +28,12 @@ use App\Http\Controllers\Service\DeliveryController;
 use App\Http\Controllers\Service\EstimateController;
 use App\Http\Controllers\Service\EstimateRevisionController;
 use App\Http\Controllers\Service\InspectionController;
+use App\Http\Controllers\Service\PartIssueConfirmController;
+use App\Http\Controllers\Service\PartIssueController;
 use App\Http\Controllers\Service\QualityControlController;
 use App\Http\Controllers\Service\ResumeFromWaitingForPartsController;
 use App\Http\Controllers\Service\ServiceController;
+use App\Http\Controllers\Service\StockShortageController;
 use App\Http\Controllers\Service\WorkOrderController;
 use App\Http\Controllers\Service\WorkOrderListController;
 use App\Http\Controllers\Service\WorkOrderProgressController;
@@ -243,4 +246,13 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/service/complaints', [ComplaintController::class, 'index'])->name('service.complaints.index');
     Route::get('/service/work-orders/{work_order}/complaint/create', [ComplaintController::class, 'create'])->name('service.complaint.create');
     Route::post('/service/work-orders/{work_order}/complaint', [ComplaintController::class, 'store'])->name('service.complaint.store');
+
+    // Stok Integrasi WO (E6.2)
+    Route::get('/service/work-orders/{work_order}/part-issues', [PartIssueController::class, 'index'])->name('service.part-issue.index');
+    Route::post('/service/work-orders/{work_order}/part-issues', [PartIssueController::class, 'store'])->name('service.part-issue.store');
+
+    Route::get('/service/part-issues/confirm', [PartIssueConfirmController::class, 'index'])->name('service.part-issue.confirm.index');
+    Route::post('/service/part-issues/{issue}/confirm', [PartIssueConfirmController::class, 'confirm'])->name('service.part-issue.confirm');
+
+    Route::get('/service/stock-shortage', [StockShortageController::class, 'index'])->name('service.stock-shortage.index');
 });

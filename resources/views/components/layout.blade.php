@@ -112,6 +112,12 @@
                     @can('supplier.view')
                         <a href="{{ route('inventory.supplier.index') }}">Supplier</a>
                     @endcan
+                    @can('part_issue.confirm')
+                        <a href="{{ route('service.part-issue.confirm.index') }}">Konfirmasi Pemakaian</a>
+                    @endcan
+                    @can('stock_shortage.view')
+                        <a href="{{ route('service.stock-shortage.index') }}">Kekurangan Stok</a>
+                    @endcan
                     <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Keluar</a>
                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
                         @csrf

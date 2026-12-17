@@ -6,10 +6,12 @@ namespace App\Http\Controllers\Inventory;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Inventory\GoodsReceiptRequest;
+use App\Modules\Inventory\Contracts\StockReservationService;
 use App\Modules\Inventory\Models\GoodsReceipt;
 use App\Modules\Inventory\Models\GoodsReceiptItem;
 use App\Modules\Inventory\Models\Sparepart;
 use App\Modules\Inventory\Models\Supplier;
+use App\Modules\Service\Models\WorkOrder;
 use App\Support\Authorizer;
 use App\Support\DbContext;
 use App\Support\DocumentNumber;
@@ -23,10 +25,13 @@ class GoodsReceiptController extends Controller
 
     protected DocumentNumber $documentNumber;
 
-    public function __construct(Authorizer $authorizer, DocumentNumber $documentNumber)
+    protected StockReservationService $stockService;
+
+    public function __construct(Authorizer $authorizer, DocumentNumber $documentNumber, StockReservationService $stockService)
     {
         $this->authorizer = $authorizer;
         $this->documentNumber = $documentNumber;
+        $this->stockService = $stockService;
     }
 
     public function index()
@@ -200,6 +205,31 @@ class GoodsReceiptController extends Controller
                 // Update status penerimaan
                 GoodsReceipt::where('id', $receipt->id)
                     ->update(['status' => 'confirmed', 'updated_at' => now()]);
+
+                // Barang masuk melengkapi reservasi WO waiting_for_parts (A8 butir 4)
+                $waitingWOs = WorkOrder::where('branch_id', $receipt->branch_id)
+                    ->where('status', 'waiting_for_parts')
+                    ->orderBy('created_at', 'asc')
+                    ->get();
+
+                foreach ($waitingWOs as $waitingWo) {
+                    $result = $this->stockService->reserveForWorkOrder($waitingWo);
+                    if (! $result->hasShortage) {
+                        // Tandai siap dilanjutkan via status_history
+                        DB::table('status_history')->insert([
+                            'id' => (string) Str::uuid(),
+                            'entity_type' => 'work_order',
+                            'entity_id' => $waitingWo->id,
+                            'from_status' => 'waiting_for_parts',
+                            'to_status' => 'waiting_for_parts',
+                            'changed_at' => now(),
+                            'changed_by' => $user->id,
+                            'reason' => 'Stok mencukupi, siap dilanjutkan',
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]);
+                    }
+                }
             }
         );
 
