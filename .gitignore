@@ -25,6 +25,7 @@ yarn-error.log
 # Berkas informasi dan dokumentasi operational (disimpan lokal, tidak di-tracking Git)
 /LAPORAN-E*.md
 /CARA-PENGGUNAAN.md
+/TRACKING-TAHAPAN.md
 /docs/runbook-pemulihan.md
 /docs/hasil-pemeriksaan-keamanan.md
 /docs/golive.md
