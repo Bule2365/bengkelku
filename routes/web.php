@@ -19,13 +19,21 @@ use App\Http\Controllers\Inventory\StockOpnameController;
 use App\Http\Controllers\Inventory\SupplierController;
 use App\Http\Controllers\PublicBookingController;
 use App\Http\Controllers\PublicServiceController;
+use App\Http\Controllers\Service\AssignMechanicsController;
+use App\Http\Controllers\Service\CancelWorkOrderController;
 use App\Http\Controllers\Service\CheckInController;
+use App\Http\Controllers\Service\ComplaintController;
 use App\Http\Controllers\Service\CustomerDecisionController;
+use App\Http\Controllers\Service\DeliveryController;
 use App\Http\Controllers\Service\EstimateController;
 use App\Http\Controllers\Service\EstimateRevisionController;
 use App\Http\Controllers\Service\InspectionController;
+use App\Http\Controllers\Service\QualityControlController;
+use App\Http\Controllers\Service\ResumeFromWaitingForPartsController;
 use App\Http\Controllers\Service\ServiceController;
 use App\Http\Controllers\Service\WorkOrderController;
+use App\Http\Controllers\Service\WorkOrderListController;
+use App\Http\Controllers\Service\WorkOrderProgressController;
 use App\Http\Controllers\Settings\BusinessCalendarController;
 use App\Http\Controllers\Settings\RoleController;
 use App\Http\Controllers\Settings\SettingController;
@@ -210,4 +218,29 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     Route::get('/service/work-orders/{work_order}/estimate/{estimate}/decision', [CustomerDecisionController::class, 'create'])->name('service.decision.create');
     Route::post('/service/work-orders/{work_order}/estimate/{estimate}/decision', [CustomerDecisionController::class, 'store'])->name('service.decision.store');
+
+    // Work Order Progres, QC, Delivery, Cancel, Complaint (E5)
+    Route::get('/service/work-orders/list', [WorkOrderListController::class, 'index'])->name('service.work-orders.list');
+
+    Route::get('/service/work-orders/{work_order}/assign/create', [AssignMechanicsController::class, 'create'])->name('service.work-orders.assign.create');
+    Route::post('/service/work-orders/{work_order}/assign', [AssignMechanicsController::class, 'store'])->name('service.work-orders.assign.store');
+
+    Route::post('/service/work-orders/{work_order}/progress/start', [WorkOrderProgressController::class, 'start'])->name('service.work-orders.progress.start');
+    Route::patch('/service/work-orders/{work_order}/progress/item-done/{item}', [WorkOrderProgressController::class, 'markItemDone'])->name('service.work-orders.progress.item-done');
+    Route::post('/service/work-orders/{work_order}/progress/additional-finding', [WorkOrderProgressController::class, 'reportAdditionalFinding'])->name('service.work-orders.progress.additional-finding');
+
+    Route::get('/service/work-orders/{work_order}/qc', [QualityControlController::class, 'create'])->name('service.qc.create');
+    Route::post('/service/work-orders/{work_order}/qc', [QualityControlController::class, 'store'])->name('service.qc.store');
+
+    Route::get('/service/work-orders/{work_order}/delivery', [DeliveryController::class, 'create'])->name('service.delivery.create');
+    Route::post('/service/work-orders/{work_order}/delivery', [DeliveryController::class, 'store'])->name('service.delivery.store');
+
+    Route::get('/service/work-orders/{work_order}/cancel/create', [CancelWorkOrderController::class, 'create'])->name('service.work-orders.cancel.create');
+    Route::post('/service/work-orders/{work_order}/cancel', [CancelWorkOrderController::class, 'store'])->name('service.work-orders.cancel.store');
+
+    Route::post('/service/work-orders/{work_order}/resume', [ResumeFromWaitingForPartsController::class, 'store'])->name('service.work-orders.resume');
+
+    Route::get('/service/complaints', [ComplaintController::class, 'index'])->name('service.complaints.index');
+    Route::get('/service/work-orders/{work_order}/complaint/create', [ComplaintController::class, 'create'])->name('service.complaint.create');
+    Route::post('/service/work-orders/{work_order}/complaint', [ComplaintController::class, 'store'])->name('service.complaint.store');
 });

@@ -86,7 +86,10 @@
                         <a href="{{ route('service.checkin.create') }}">Check-in</a>
                     @endcan
                     @can('work_order.view')
-                        <a href="{{ route('service.work-orders.index') }}">Work Order</a>
+                        <a href="{{ route('service.work-orders.list') }}">Work Order</a>
+                    @endcan
+                    @can('work_order.update')
+                        <a href="{{ route('service.complaints.index') }}">Komplain</a>
                     @endcan
                     @can('account.view')
                         <a href="{{ route('users.index') }}">Pengguna</a>
