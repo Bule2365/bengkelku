@@ -5,6 +5,8 @@ use App\Http\Controllers\Audit\AuditLogController;
 use App\Http\Controllers\Auth\ChangePasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Billing\InvoiceController;
+use App\Http\Controllers\Billing\PaymentController;
 use App\Http\Controllers\Booking\BookingController;
 use App\Http\Controllers\Customer\CustomerController;
 use App\Http\Controllers\Customer\ImportController;
@@ -19,6 +21,7 @@ use App\Http\Controllers\Inventory\StockOpnameController;
 use App\Http\Controllers\Inventory\SupplierController;
 use App\Http\Controllers\PublicBookingController;
 use App\Http\Controllers\PublicServiceController;
+use App\Http\Controllers\Reporting\ReportingController;
 use App\Http\Controllers\Service\AssignMechanicsController;
 use App\Http\Controllers\Service\CancelWorkOrderController;
 use App\Http\Controllers\Service\CheckInController;
@@ -255,4 +258,22 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::post('/service/part-issues/{issue}/confirm', [PartIssueConfirmController::class, 'confirm'])->name('service.part-issue.confirm');
 
     Route::get('/service/stock-shortage', [StockShortageController::class, 'index'])->name('service.stock-shortage.index');
+
+    // Invoice dan pembayaran (E7)
+    Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
+    Route::get('/invoices/create', [InvoiceController::class, 'create'])->name('invoices.create');
+    Route::post('/invoices', [InvoiceController::class, 'store'])->name('invoices.store');
+    Route::get('/invoices/{invoice}', [InvoiceController::class, 'show'])->name('invoices.show');
+    Route::get('/invoices/{invoice}/pdf', [InvoiceController::class, 'pdf'])->name('invoices.pdf');
+
+    Route::post('/invoices/{invoice}/payments', [PaymentController::class, 'store'])->name('invoices.payments.store');
+    Route::post('/payments/{payment}/void-request', [PaymentController::class, 'requestVoid'])->name('payments.void-request');
+    Route::post('/invoices/{invoice}/cancel-request', [PaymentController::class, 'requestCancel'])->name('invoices.cancel-request');
+
+    // Dasbor dan laporan (E8)
+    Route::get('/reports/dashboard', [ReportingController::class, 'dashboard'])->name('reports.dashboard');
+    Route::get('/reports/revenue', [ReportingController::class, 'revenue'])->name('reports.revenue');
+    Route::get('/reports/stock', [ReportingController::class, 'stock'])->name('reports.stock');
+    Route::get('/reports/service', [ReportingController::class, 'service'])->name('reports.service');
+    Route::get('/reports/{type}.csv', [ReportingController::class, 'exportCsv'])->name('reports.csv');
 });

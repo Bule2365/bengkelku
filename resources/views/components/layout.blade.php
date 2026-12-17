@@ -100,6 +100,18 @@
                     @can('stock_adjustment.view')
                         <a href="{{ route('approval-requests.index') }}">Persetujuan</a>
                     @endcan
+                    @can('invoice.view')
+                        <a href="{{ route('invoices.index') }}">Invoice</a>
+                    @endcan
+                    @can('dashboard')
+                        <a href="{{ route('reports.dashboard') }}">Dasbor</a>
+                    @endcan
+                    @can('report_revenue')
+                        <a href="{{ route('reports.revenue') }}">Laporan Pendapatan</a>
+                    @endcan
+                    @can('report_stock')
+                        <a href="{{ route('reports.stock') }}">Laporan Stok</a>
+                    @endcan
                     @can('sparepart.view')
                         <a href="{{ route('inventory.index') }}">Stok</a>
                     @endcan
