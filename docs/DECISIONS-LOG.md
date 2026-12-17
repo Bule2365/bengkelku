@@ -80,3 +80,14 @@
 | 2026-12-17 | tester_not_the_worker | Mekanik yang mengerjakan WO tidak boleh QC bila ada mekanik lain | B4 Bagian 4: restriction untuk QC |
 | 2026-12-17 | Pembatalan WO | Memanggil StockReservationService::releaseForWorkOrder(), part_issues requested → rejected | A9: pembatalan WO melepaskan reservasi dan menolak pemakaian |
 | 2026-12-17 | Resume from waiting_for_parts | Hanya GDG dan ADM; transisi ke in_progress dengan started_at | Prompt E5 butir 5: GDG atau ADM |
+
+## E6.2 – Keputusan Agen
+
+| Tanggal | Konteks | Pilihan | Alasan |
+|---------|---------|---------|--------|
+| 2026-12-17 | StockReservationService implementasi | DatabaseStockReservationService menggantikan NullStockReservationService | E6.2 membutuhkan integrasi stok nyata dengan WO (prompt E6.2 butir 1) |
+| 2026-12-17 | PartUsageChecker implementasi | DatabasePartUsageChecker menggantikan NullPartUsageChecker | QC syarat pemakaian sparepart tercatat (prompt E6.2 butir 6) |
+| 2026-12-17 | Reservasi dengan row lock | lockForUpdate pada sparepart saat reserve | Mencegah race condition konkurensi dua WO berebut stok terakhir |
+| 2026-12-17 | Konfirmasi gudang cek reservasi lain | `on_hand − reservasi_lain ≥ qty`, galat STOK_DIRESERVASI_WO_LAIN | Mencegah pemakaian stok yang sudah di-reservasi WO lain (UAT-25) |
+| 2026-12-17 | Barang masuk isi reservasi | Setelah goods_receipt konfirmasi, coba reserve ulang WO waiting_for_parts terlama dulu | Prompt E6.2 butir 5: A8 butir 4 |
+| 2026-12-17 | Tidak ada migration baru | Semua tabel E6.2 sudah ada di db/01_schema.sql baseline | Tidak perlu menambah tabel baru |

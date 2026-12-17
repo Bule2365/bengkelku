@@ -21,7 +21,7 @@ File ini adalah panduan untuk AI Agent (atau model lainnya) yang akan melanjutka
 | 5 | E6.1 | Stok Intis Standalone | ✅ Selesai | Pint passed, PHPStan 0 error, check-repo-rules bersih |
 | 6 | E4 | Check-in, Inspeksi, Estimasi | ✅ Selesai | Pint passed, PHPStan 0 error, check-repo-rules bersih |
 | 7 | E5 | Work Order dan Progres | ✅ Selesai | Pint passed, PHPStan 0 error, check-repo-rules bersih |
-| 8 | E6.2 | Stok Integrasi WO | ⏳ Menunggu | — |
+| 8 | E6.2 | Stok Integrasi WO | ✅ Selesai | Pint passed, PHPStan 0 error, check-repo-rules bersih |
 | 9 | E7 | Invoice dan Pembayaran | ⏳ Menunggu | — |
 | 10 | E8 | Dasbor dan Laporan | ⏳ Menunggu | — |
 | 11 | E9 | Migrasi, UAT, GoLive | ⏳ Menunggu | — |

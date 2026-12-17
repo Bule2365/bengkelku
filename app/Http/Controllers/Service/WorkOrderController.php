@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Service;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Inventory\Contracts\NullStockReservationService;
 use App\Modules\Inventory\Contracts\StockReservationService;
 use App\Modules\Service\Models\Mechanic;
 use App\Modules\Service\Models\WorkOrder;
@@ -28,7 +27,7 @@ class WorkOrderController extends Controller
     {
         $this->authorizer = $authorizer;
         $this->statusMachine = $statusMachine;
-        $this->stockService = app(NullStockReservationService::class);
+        $this->stockService = app(StockReservationService::class);
     }
 
     public function index()

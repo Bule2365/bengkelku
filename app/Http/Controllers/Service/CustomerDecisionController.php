@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Service;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Inventory\Contracts\NullStockReservationService;
 use App\Modules\Inventory\Contracts\StockReservationService;
 use App\Modules\Inventory\Models\Sparepart;
 use App\Modules\Service\Models\Approval;
@@ -31,7 +30,7 @@ class CustomerDecisionController extends Controller
     {
         $this->authorizer = $authorizer;
         $this->settings = $settings;
-        $this->stockService = app(NullStockReservationService::class);
+        $this->stockService = app(StockReservationService::class);
     }
 
     public function create(WorkOrder $workOrder, Estimate $estimate)
