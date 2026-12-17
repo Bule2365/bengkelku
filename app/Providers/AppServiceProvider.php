@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Modules\Identity\Models\User;
+use App\Modules\Inventory\Services\StockService;
 use App\Modules\Settings\Models\Service;
 use App\Support\ApprovalApplierRegistry;
 use App\Support\Authorizer;
@@ -24,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton(CaptchaVerifier::class, function ($app) {
             return new LocalCaptchaVerifier;
+        });
+
+        $this->app->singleton(StockService::class, function ($app) {
+            return new StockService;
         });
     }
 
@@ -66,6 +71,37 @@ class AppServiceProvider extends ServiceProvider
                         'new_value' => json_encode(['default_price' => $payload['default_price']]),
                         'reason' => 'Persetujuan perubahan harga layanan (Owner)',
                         'ip_address' => null,
+                    ]);
+                }
+            );
+        });
+
+        app(ApprovalApplierRegistry::class)->register('stock_adjustment', function ($request, bool $approved): void {
+            if (! $approved) {
+                return;
+            }
+
+            $payload = is_string($request->payload) ? json_decode($request->payload, true) : ($request->payload ?? []);
+
+            DbContext::transaction(
+                $request->decided_by ? (string) $request->decided_by : null,
+                'Menerapkan persetujuan penyesuaian stok (Owner)',
+                null,
+                function () use ($request, $payload) {
+                    DB::table('stock_movements')->insert([
+                        'id' => (string) Str::uuid(),
+                        'branch_id' => $request->branch_id,
+                        'sparepart_id' => $request->entity_id,
+                        'movement_type' => 'adjustment',
+                        'direction' => (int) ($payload['direction'] ?? 1),
+                        'qty' => (float) ($payload['qty'] ?? 0),
+                        'unit_cost' => (int) ($payload['unit_cost'] ?? 0),
+                        'ref_type' => 'adjustment',
+                        'ref_id' => (string) Str::uuid(),
+                        'reason' => 'Penyesuaian stok disetujui Owner: '.$request->reason,
+                        'approved_by' => $request->decided_by,
+                        'created_at' => now(),
+                        'created_by' => $request->decided_by,
                     ]);
                 }
             );
