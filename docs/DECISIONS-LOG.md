@@ -69,3 +69,14 @@
 | 2026-12-17 | Persetujuan penolakan | Estimasi ditolak → WO dibatalkan (D-11 tanpa biaya); disetujui → WO Approved + item WO | D-11: tidak ada biaya inspeksi bila estimasi ditolak |
 | 2026-12-17 | Restriction assigned_only | Mekanik hanya WO yang ditugaskan via work_order_mechanics | B4 Bagian 4: restriction assigned_only untuk MEK:work_order.update |
 | 2026-12-17 | Tidak ada migration baru | Semua tabel E4 sudah ada di db/01_schema.sql baseline | Tidak perlu menambah tabel baru untuk E4 |
+
+## E5 – Keputusan Agen
+
+| Tanggal | Konteks | Pilihan | Alasan |
+|---------|---------|---------|--------|
+| 2026-12-17 | PartUsageChecker | Interface dengan unmetItems(WorkOrder); NullPartUsageChecker mengembalikan array kosong | E6.2 akan mengganti implementasi nyata (prompt E5 butir 4) |
+| 2026-12-17 | InvoiceStatusForWorkOrder | Query kecil di App\Modules\Billing\Queries, membaca tabel invoices | E7 akan melengkapi modul Billing (prompt E5 butir 4) |
+| 2026-12-17 | QC satu UPDATE | qc_result, status, completed_at diisi dalam satu update() call | DATABASE menolak partial update (CHECK constraint via trigger) |
+| 2026-12-17 | tester_not_the_worker | Mekanik yang mengerjakan WO tidak boleh QC bila ada mekanik lain | B4 Bagian 4: restriction untuk QC |
+| 2026-12-17 | Pembatalan WO | Memanggil StockReservationService::releaseForWorkOrder(), part_issues requested → rejected | A9: pembatalan WO melepaskan reservasi dan menolak pemakaian |
+| 2026-12-17 | Resume from waiting_for_parts | Hanya GDG dan ADM; transisi ke in_progress dengan started_at | Prompt E5 butir 5: GDG atau ADM |
