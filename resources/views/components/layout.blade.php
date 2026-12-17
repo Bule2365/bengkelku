@@ -91,6 +91,18 @@
                     @can('stock_adjustment.view')
                         <a href="{{ route('approval-requests.index') }}">Persetujuan</a>
                     @endcan
+                    @can('sparepart.view')
+                        <a href="{{ route('inventory.index') }}">Stok</a>
+                    @endcan
+                    @can('goods_receipt.view')
+                        <a href="{{ route('inventory.goods-receipt.index') }}">Penerimaan</a>
+                    @endcan
+                    @can('stock_opname.view')
+                        <a href="{{ route('inventory.opname.index') }}">Opname</a>
+                    @endcan
+                    @can('supplier.view')
+                        <a href="{{ route('inventory.supplier.index') }}">Supplier</a>
+                    @endcan
                     <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Keluar</a>
                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
                         @csrf

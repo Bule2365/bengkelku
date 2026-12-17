@@ -44,3 +44,15 @@
 | 2026-12-15 | Public booking | Tidak membuat pelanggan/kendaraan saat Pending; hanya contact_* | FR-BKG-01: data kontak disimpan di kolom contact_*, pembuatan pelanggan saat konfirmasi (A3) |
 | 2026-12-15 | Logika di Controller | Logika booking di Controller via DbContext (pola E0/E1/E2) | Konsisten; belum ada direktori Actions |
 | 2026-12-15 | Cabang hardcoded | branch_id = 000...0001 untuk publik dan admin MVP | Satu cabang pada MVP (docs/04) |
+
+## E6.1 – Keputusan Agen
+
+| Tanggal | Konteks | Pilihan | Alasan |
+|---------|---------|---------|--------|
+| 2026-12-17 | Model Inventory | Mengikuti pola model E0-E2 (UUID PK, timestamps=false, boot Str::uuid()) | Konsisten dengan kode E0-E3 yang ada |
+| 2026-12-17 | Logika di Controller | Logika CRUD di Controller via DbContext (pola E0-E1-E2-E3) | Konsisten; belum ada direktori Actions |
+| 2026-12-17 | HPP moving average | Cast float untuk perhitungan, ceil() pembulatan ke atas, simpan sebagai int | Uang harus integer rupiah (aturan emas 10); HPP dibulatkan setengah ke atas (D-09) |
+| 2026-12-17 | StockService | Disediakan sebagai kelas inti untuk E6.2, belum menggantikan NullStockReservationService | E6.1 adalah inti stok standalone; integrasi WO dilakukan di E6.2 |
+| 2026-12-17 | Penyesuaian di atas ambang | Membuat approval_requests (stock_adjustment); Owner menyetujui lewat ApprovalApplierRegistry | BR-07: penyesuaian butuh alasan dan otorisasi; N-03 ambang default 500.000 |
+| 2026-12-17 | Stock opname posting | Hanya OWN yang boleh posting; mutasi adjustment terhadap snapshot system_qty | FR-INV-09: posting oleh Owner membuat mutasi penyesuaian |
+| 2026-12-17 | Impor CSV | All-or-nothing; validasi semua baris dulu; SKU duplikat di database dilewati | FR-INV-11: tidak ada impor sebagian diam-diam (A16) |

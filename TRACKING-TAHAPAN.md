@@ -18,7 +18,7 @@ File ini adalah panduan untuk AI Agent (atau model lainnya) yang akan melanjutka
 | 2 | E1 | Pengaturan dan Katalog | ✅ Selesai | — |
 | 3 | E2 | Pelanggan dan Kendaraan | ✅ Selesai | — |
 | 4 | E3 | Booking dan Jadwal | ✅ Selesai | — |
-| 5 | E6.1 | Stok Intis Standalone | ⏳ Menunggu | — |
+| 5 | E6.1 | Stok Intis Standalone | ✅ Selesai | Pint passed, PHPStan 0 error, check-repo-rules bersih |
 | 6 | E4 | Check-in, Inspeksi, Estimasi | ⏳ Menunggu | — |
 | 7 | E5 | Work Order dan Progres | ⏳ Menunggu | — |
 | 8 | E6.2 | Stok Integrasi WO | ⏳ Menunggu | — |

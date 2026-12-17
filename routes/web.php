@@ -10,6 +10,13 @@ use App\Http\Controllers\Customer\CustomerController;
 use App\Http\Controllers\Customer\ImportController;
 use App\Http\Controllers\Customer\VehicleController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Inventory\GoodsReceiptController;
+use App\Http\Controllers\Inventory\SparepartController;
+use App\Http\Controllers\Inventory\StockAdjustmentController;
+use App\Http\Controllers\Inventory\StockBalanceController;
+use App\Http\Controllers\Inventory\StockImportController;
+use App\Http\Controllers\Inventory\StockOpnameController;
+use App\Http\Controllers\Inventory\SupplierController;
 use App\Http\Controllers\PublicBookingController;
 use App\Http\Controllers\PublicServiceController;
 use App\Http\Controllers\Service\ServiceController;
@@ -136,4 +143,42 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
     Route::patch('/bookings/{booking}', [BookingController::class, 'update'])->name('bookings.update');
     Route::patch('/bookings/{booking}/transition', [BookingController::class, 'transition'])->name('bookings.transition');
+
+    // Inventory - Stok Intis Standalone (E6.1)
+    Route::get('/inventory', [StockBalanceController::class, 'index'])->name('inventory.index');
+    Route::get('/inventory/create', [SparepartController::class, 'create'])->name('inventory.create');
+    Route::post('/inventory', [SparepartController::class, 'store'])->name('inventory.store');
+    Route::get('/inventory/{sparepart}/edit', [SparepartController::class, 'edit'])->name('inventory.edit');
+    Route::patch('/inventory/{sparepart}', [SparepartController::class, 'update'])->name('inventory.update');
+    Route::patch('/inventory/{sparepart}/deactivate', [SparepartController::class, 'deactivate'])->name('inventory.deactivate');
+    Route::get('/inventory/import', [StockImportController::class, 'create'])->name('inventory.import.create');
+    Route::post('/inventory/import', [StockImportController::class, 'store'])->name('inventory.import.store');
+
+    // Penerimaan barang
+    Route::get('/inventory/goods-receipt', [GoodsReceiptController::class, 'index'])->name('inventory.goods-receipt.index');
+    Route::get('/inventory/goods-receipt/create', [GoodsReceiptController::class, 'create'])->name('inventory.goods-receipt.create');
+    Route::post('/inventory/goods-receipt', [GoodsReceiptController::class, 'store'])->name('inventory.goods-receipt.store');
+    Route::patch('/inventory/goods-receipt/{receipt}/confirm', [GoodsReceiptController::class, 'confirm'])->name('inventory.goods-receipt.confirm');
+
+    // Penyesuaian stok
+    Route::get('/inventory/adjustment', [StockAdjustmentController::class, 'index'])->name('inventory.adjustment.index');
+    Route::get('/inventory/adjustment/create', [StockAdjustmentController::class, 'create'])->name('inventory.adjustment.create');
+    Route::post('/inventory/adjustment', [StockAdjustmentController::class, 'store'])->name('inventory.adjustment.store');
+    Route::patch('/inventory/adjustment/{id}/apply', [StockAdjustmentController::class, 'apply'])->name('inventory.adjustment.apply');
+
+    // Stock opname
+    Route::get('/inventory/opname', [StockOpnameController::class, 'index'])->name('inventory.opname.index');
+    Route::get('/inventory/opname/create', [StockOpnameController::class, 'create'])->name('inventory.opname.create');
+    Route::post('/inventory/opname', [StockOpnameController::class, 'store'])->name('inventory.opname.store');
+    Route::get('/inventory/opname/{opname}', [StockOpnameController::class, 'show'])->name('inventory.opname.show');
+    Route::patch('/inventory/opname/{opname}/count', [StockOpnameController::class, 'count'])->name('inventory.opname.count');
+    Route::patch('/inventory/opname/{opname}/review', [StockOpnameController::class, 'review'])->name('inventory.opname.review');
+    Route::patch('/inventory/opname/{opname}/post', [StockOpnameController::class, 'post'])->name('inventory.opname.post');
+    Route::patch('/inventory/opname/{opname}/cancel', [StockOpnameController::class, 'cancel'])->name('inventory.opname.cancel');
+
+    // Supplier
+    Route::get('/inventory/supplier', [SupplierController::class, 'index'])->name('inventory.supplier.index');
+    Route::get('/inventory/supplier/create', [SupplierController::class, 'create'])->name('inventory.supplier.create');
+    Route::post('/inventory/supplier', [SupplierController::class, 'store'])->name('inventory.supplier.store');
+    Route::patch('/inventory/supplier/{supplier}/deactivate', [SupplierController::class, 'deactivate'])->name('inventory.supplier.deactivate');
 });
