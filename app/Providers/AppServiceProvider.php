@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Modules\Identity\Models\User;
+use App\Modules\Inventory\Contracts\NullStockReservationService;
+use App\Modules\Inventory\Contracts\StockReservationService;
 use App\Modules\Inventory\Services\StockService;
 use App\Modules\Settings\Models\Service;
 use App\Support\ApprovalApplierRegistry;
@@ -29,6 +31,10 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton(StockService::class, function ($app) {
             return new StockService;
+        });
+
+        $this->app->singleton(StockReservationService::class, function ($app) {
+            return new NullStockReservationService;
         });
     }
 
