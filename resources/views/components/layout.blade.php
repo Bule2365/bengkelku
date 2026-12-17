@@ -82,6 +82,12 @@
                     @can('booking.view')
                         <a href="{{ route('bookings.index') }}">Booking</a>
                     @endcan
+                    @can('intake.create')
+                        <a href="{{ route('service.checkin.create') }}">Check-in</a>
+                    @endcan
+                    @can('work_order.view')
+                        <a href="{{ route('service.work-orders.index') }}">Work Order</a>
+                    @endcan
                     @can('account.view')
                         <a href="{{ route('users.index') }}">Pengguna</a>
                     @endcan

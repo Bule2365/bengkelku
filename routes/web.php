@@ -19,7 +19,13 @@ use App\Http\Controllers\Inventory\StockOpnameController;
 use App\Http\Controllers\Inventory\SupplierController;
 use App\Http\Controllers\PublicBookingController;
 use App\Http\Controllers\PublicServiceController;
+use App\Http\Controllers\Service\CheckInController;
+use App\Http\Controllers\Service\CustomerDecisionController;
+use App\Http\Controllers\Service\EstimateController;
+use App\Http\Controllers\Service\EstimateRevisionController;
+use App\Http\Controllers\Service\InspectionController;
 use App\Http\Controllers\Service\ServiceController;
+use App\Http\Controllers\Service\WorkOrderController;
 use App\Http\Controllers\Settings\BusinessCalendarController;
 use App\Http\Controllers\Settings\RoleController;
 use App\Http\Controllers\Settings\SettingController;
@@ -181,4 +187,27 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/inventory/supplier/create', [SupplierController::class, 'create'])->name('inventory.supplier.create');
     Route::post('/inventory/supplier', [SupplierController::class, 'store'])->name('inventory.supplier.store');
     Route::patch('/inventory/supplier/{supplier}/deactivate', [SupplierController::class, 'deactivate'])->name('inventory.supplier.deactivate');
+
+    // Check-in, Inspeksi, Estimasi, Work Order (E4)
+    Route::get('/service/checkin', [CheckInController::class, 'create'])->name('service.checkin.create');
+    Route::post('/service/checkin', [CheckInController::class, 'store'])->name('service.checkin.store');
+
+    Route::get('/service/work-orders', [WorkOrderController::class, 'index'])->name('service.work-orders.index');
+    Route::get('/service/work-orders/{work_order}', [WorkOrderController::class, 'show'])->name('service.work-orders.show');
+    Route::patch('/service/work-orders/{work_order}/assign', [WorkOrderController::class, 'assignMechanics'])->name('service.work-orders.assign');
+    Route::patch('/service/work-orders/{work_order}/transition', [WorkOrderController::class, 'transition'])->name('service.work-orders.transition');
+
+    Route::get('/service/work-orders/{work_order}/inspection', [InspectionController::class, 'create'])->name('service.inspection.create');
+    Route::post('/service/work-orders/{work_order}/inspection', [InspectionController::class, 'store'])->name('service.inspection.store');
+
+    Route::get('/service/work-orders/{work_order}/estimate', [EstimateController::class, 'create'])->name('service.estimate.create');
+    Route::post('/service/work-orders/{work_order}/estimate', [EstimateController::class, 'store'])->name('service.estimate.store');
+    Route::patch('/service/estimates/{estimate}/items', [EstimateController::class, 'updateItems'])->name('service.estimate.items');
+    Route::patch('/service/work-orders/{work_order}/estimate/{estimate}/send', [EstimateController::class, 'send'])->name('service.estimate.send');
+
+    Route::get('/service/work-orders/{work_order}/estimate/{estimate}/revise', [EstimateRevisionController::class, 'create'])->name('service.estimate.revise');
+    Route::post('/service/work-orders/{work_order}/estimate/{estimate}/revise', [EstimateRevisionController::class, 'store'])->name('service.estimate.revise.store');
+
+    Route::get('/service/work-orders/{work_order}/estimate/{estimate}/decision', [CustomerDecisionController::class, 'create'])->name('service.decision.create');
+    Route::post('/service/work-orders/{work_order}/estimate/{estimate}/decision', [CustomerDecisionController::class, 'store'])->name('service.decision.store');
 });

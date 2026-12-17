@@ -56,3 +56,16 @@
 | 2026-12-17 | Penyesuaian di atas ambang | Membuat approval_requests (stock_adjustment); Owner menyetujui lewat ApprovalApplierRegistry | BR-07: penyesuaian butuh alasan dan otorisasi; N-03 ambang default 500.000 |
 | 2026-12-17 | Stock opname posting | Hanya OWN yang boleh posting; mutasi adjustment terhadap snapshot system_qty | FR-INV-09: posting oleh Owner membuat mutasi penyesuaian |
 | 2026-12-17 | Impor CSV | All-or-nothing; validasi semua baris dulu; SKU duplikat di database dilewati | FR-INV-11: tidak ada impor sebagian diam-diam (A16) |
+
+## E4 – Keputusan Agen
+
+| Tanggal | Konteks | Pilihan | Alasan |
+|---------|---------|---------|--------|
+| 2026-12-17 | Model Service | Mengikuti pola model E0-E3 (UUID PK, timestamps=false, boot Str::uuid()) | Konsisten dengan kode E0-E3 yang ada |
+| 2026-12-17 | Logika di Controller | Logika bisnis di Controller via DbContext (pola E0-E3) | Konsisten; belum ada direktori Actions |
+| 2026-12-17 | NullStockReservationService | Implementasi kosong yang mengembalikan "tanpa kekurangan", diganti di E6.2 | E4 adalah inti servis tanpa integrasi stok nyata (prompt E4 butir 6) |
+| 2026-12-17 | Snapshot harga | Harga disalin dari services.default_price / spareparts.sell_price saat item estimasi dibuat | BR-09: harga katalog tidak mengubah estimasi lama |
+| 2026-12-17 | Revisi kumulatif | Versi baru menyalin semua item dari versi approved terakhir; versi lama superseded; item baru is_additional | N-05: revisi memuat semua item, kumulatif |
+| 2026-12-17 | Persetujuan penolakan | Estimasi ditolak → WO dibatalkan (D-11 tanpa biaya); disetujui → WO Approved + item WO | D-11: tidak ada biaya inspeksi bila estimasi ditolak |
+| 2026-12-17 | Restriction assigned_only | Mekanik hanya WO yang ditugaskan via work_order_mechanics | B4 Bagian 4: restriction assigned_only untuk MEK:work_order.update |
+| 2026-12-17 | Tidak ada migration baru | Semua tabel E4 sudah ada di db/01_schema.sql baseline | Tidak perlu menambah tabel baru untuk E4 |
